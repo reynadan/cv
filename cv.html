@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Reynaud · Tech Lead · Full Stack Developer</title>
+  <style>
+    :root {
+      --bg: #111418;
+      --surface: #1a1e24;
+      --surface2: #21262e;
+      --accent: #4a7fc1;
+      --accent2: #7a9fc4;
+      --text: #d4dae4;
+      --muted: #6e7a8a;
+      --border: #272d38;
+      --radius: 6px;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .light {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface2: #edf0f4;
+      --accent: #2563a8;
+      --accent2: #3b6ea8;
+      --text: #1a1e24;
+      --muted: #5a6478;
+      --border: #d8dde6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ── Header ── */
+    header {
+      padding-bottom: 32px;
+      margin-bottom: 40px;
+    }
+
+    .header-left {}
+
+    .name {
+      font-family: var(--font-sans);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .name span { color: var(--accent2); }
+
+    .title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      margin-top: 16px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-item svg { flex-shrink: 0; }
+
+    .badge-group {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4aba7f;
+    }
+
+    /* ── Two-column body ── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* ── Section ── */
+    section { margin-bottom: 36px; }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Experience card ── */
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .exp-card.current {
+      border-color: var(--accent);
+      border-left: 3px solid var(--accent);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .exp-company {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .exp-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      margin-bottom: 12px;
+    }
+
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--text);
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .exp-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* ── Project chips ── */
+    .projects-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .proj-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+    }
+
+    /* ── Tech tags ── */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .tag.primary { background: var(--surface2); border-color: var(--border); color: var(--accent2); }
+    .tag.vue     { background: var(--surface2); border-color: var(--border); color: var(--accent2); }
+    .tag.php     { background: var(--surface2); border-color: var(--border); color: var(--accent2); }
+    .tag.infra   { background: var(--surface2); border-color: var(--border); color: var(--accent2); }
+
+    /* ── Skills sidebar ── */
+    .skill-group { margin-bottom: 20px; }
+
+    .skill-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* ── Education ── */
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .edu-school {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* ── Language bar ── */
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .lang-name { font-size: 14px; color: var(--text); }
+    .lang-level { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    .lang-bar {
+      height: 3px;
+      background: var(--surface2);
+      border-radius: 3px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .lang-fill { height: 100%; border-radius: 3px; }
+
+    /* ── Company logo ── */
+    .exp-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: contain;
+      background: #fff;
+      padding: 1px;
+      vertical-align: middle;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ── Project link ── */
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .proj-link svg { flex-shrink: 0; }
+
+
+    .interest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .interest-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .interest-icon { font-size: 15px; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── Fixed button group ── */
+    .btn-group {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      display: flex;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-action:hover  { transform: translateY(-1px); }
+    .btn-action:active { transform: translateY(0); }
+
+    .btn-pdf {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(74,127,193,0.35);
+    }
+    .btn-pdf:hover { background: #3a6db0; }
+
+    .btn-theme {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      padding: 10px 12px;
+    }
+    .btn-theme:hover { background: var(--surface2); }
+
+    .btn-lang {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .btn-lang:hover { background: var(--surface2); color: var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page { padding: 24px 16px 48px; }
+      .body { grid-template-columns: 1fr; gap: 24px; }
+      .exp-header { flex-direction: column; gap: 4px; }
+      .exp-period { align-self: flex-start; }
+      .exp-card { padding: 14px; }
+      .name { font-size: 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .contacts { flex-direction: column; gap: 8px; }
+      /* side projects: 2-col → 1-col */
+      [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── Print / PDF ── */
+    @media print {
+      /* Reset */
+      .btn-group { display: none !important; }
+      footer    { display: none !important; }
+      a[href]::after { content: none !important; }
+
+      /* Palette → clean black on white */
+      :root {
+        --bg: #fff;
+        --surface: transparent;
+        --surface2: transparent;
+        --text: #111;
+        --muted: #444;
+        --border: #bbb;
+        --accent: #1a3a6b;
+        --accent2: #1a3a6b;
+      }
+
+      /* Base — tighter for 2 pages */
+      *, *::before, *::after { box-shadow: none !important; }
+      body  { background: #fff; color: #111; font-size: 9.5pt; line-height: 1.35; }
+      .page { padding: 0; max-width: 100%; }
+
+      /* Sections — kill the 36px gap */
+      section { margin-bottom: 6pt !important; }
+
+      /* Layout — 1 col */
+      header {
+        display: block;
+        border-bottom: 1.5pt solid #111;
+        padding-bottom: 6pt;
+        margin-bottom: 10pt;
+      }
+      .body { grid-template-columns: 1fr; gap: 8pt; }
+
+      /* Hide non-essential */
+      .badge-group { display: none !important; }
+      .headline    { font-size: 8pt; color: #444; margin: 4pt 0 5pt; line-height: 1.4; max-width: 100%; }
+
+      /* Header */
+      .name  { font-size: 17pt; font-weight: 700; color: #111; }
+      .name span { color: #111; }
+      .title { font-size: 8pt; color: #555; letter-spacing: 1.5px; margin-top: 2pt; }
+
+      /* Contacts inline */
+      .contacts { display: flex; flex-wrap: wrap; gap: 3pt 12pt; margin-top: 5pt; }
+      .contact-item { font-size: 8pt; color: #333; font-family: inherit; }
+      .contact-item svg { display: none; }
+      .contact-item a { color: #333; }
+
+      /* Section titles */
+      .section-title {
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #111;
+        border-bottom: 0.75pt solid #111;
+        padding-bottom: 1.5pt;
+        margin-bottom: 6pt;
+      }
+      .section-title::after { display: none; }
+
+      /* Experience cards */
+      .exp-card {
+        background: transparent !important;
+        border: none !important;
+        border-left: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin-bottom: 4pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .exp-header { gap: 6pt; }
+      .exp-role    { font-size: 9.5pt; font-weight: 700; color: #111; }
+      .exp-company { font-size: 8.5pt; color: #333; margin-bottom: 2pt; }
+      .exp-company img { display: none; }
+      .exp-period  { font-size: 8pt; color: #555; }
+
+      .exp-desc { font-size: 8.5pt; color: #444; margin-bottom: 3pt; }
+
+      .exp-bullets { margin-bottom: 4pt; }
+      .exp-bullets li { font-size: 8.5pt; color: #222; margin-bottom: 1pt; padding-left: 12px; }
+      .exp-bullets li::before { color: #555; }
+
+      /* Tech tags */
+      .tech-tags { gap: 3pt; margin-top: 3pt; }
+      .tag, .tag.primary, .tag.vue, .tag.php, .tag.infra {
+        background: transparent !important;
+        border: 0.5pt solid #bbb !important;
+        color: #555 !important;
+        font-size: 7pt;
+        padding: 0.5pt 4pt;
+        border-radius: 2pt;
+      }
+
+      /* Project chips */
+      .proj-chip {
+        background: transparent;
+        border: 0.5pt solid #aaa;
+        color: #555;
+        font-size: 7pt;
+        padding: 0.5pt 4pt;
+        border-radius: 2pt;
+      }
+
+      /* Skills → 2-col grid */
+      aside section:first-child { columns: 2; column-gap: 16pt; }
+      .skill-group { break-inside: avoid; margin-bottom: 5pt; }
+      .skill-label { font-size: 7pt; letter-spacing: 1px; color: #555; margin-bottom: 2pt; }
+      .skill-tags  { gap: 2pt; }
+
+      /* Education */
+      .edu-item {
+        background: transparent !important;
+        border: none !important;
+        border-left: 1pt solid #bbb !important;
+        border-radius: 0 !important;
+        padding: 0 0 0 6pt !important;
+        margin-bottom: 5pt !important;
+      }
+      .edu-degree { font-size: 9pt; }
+      .edu-school { font-size: 8pt; }
+      .edu-year   { font-size: 7.5pt; color: var(--accent); }
+
+      /* Side projects → 2-col */
+      .side-projects-grid { grid-template-columns: 1fr 1fr !important; gap: 6pt !important; }
+      .exp-card[style*="margin-bottom:0"] {
+        border-left: 1pt solid #bbb !important;
+        padding-left: 6pt !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* Languages → single line */
+      .lang-bar  { display: none !important; }
+      .lang-item { display: inline-flex; align-items: baseline; gap: 5pt; margin-bottom: 0; margin-right: 18pt; }
+      .lang-name { font-weight: 600; font-size: 9pt; }
+      .lang-level { font-size: 8pt; color: #555; }
+
+      /* Side Projects — no forced page break */
+      .section-side-projects { break-before: auto; page-break-before: auto; }
+
+      /* Evioo + STMicro side by side */
+      .old-exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+      .old-exp-grid .exp-card { margin-bottom: 0 !important; }
+      /* aside flows naturally after main — no forced page break */
+      aside { break-before: auto; page-break-before: auto; }
+
+      /* Interests compact */
+      .interest-list { gap: 3pt; }
+      .interest-item { font-size: 8.5pt; }
+
+      /* Links */
+      .proj-link { color: #333; font-size: 7.5pt; }
+      a { color: #333; text-decoration: none; }
+
+      /* Page setup */
+      @page { margin: 14mm 12mm; size: A4; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+  <header>
+    <div class="header-left">
+      <div class="name">Daniel <span>Reynaud</span></div>
+      <div class="title">Tech Lead · Full Stack Developer</div>
+      <p class="headline" data-i18n="headline">
+        From fashion to finance: 10+ years building production-grade systems across
+        high-stakes environments. Currently leading architecture and development of next-generation fund
+        distribution platforms at Fund Channel (Luxembourg). Strong focus on quality, observability, and
+        delivering on tight deadlines.
+      </p>
+      <div class="contacts">
+        <a class="contact-item" href="tel:+33695106911">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+          +33 6 95 10 69 11
+        </a>
+        <a class="contact-item" href="mailto:reynauddaniel26@gmail.com">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          reynauddaniel26@gmail.com
+        </a>
+        <a class="contact-item" href="https://github.com/reynadan" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/reynadan
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/reynadan" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin.com/in/reynadan
+        </a>
+        <span class="contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Luxembourg
+        </span>
+      </div>
+
+      <div class="badge-group">
+        <div class="badge"><span class="dot"></span> Open to opportunities</div>
+        <div class="badge">French citizen · Permis B</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ═══════════════════════════ MAIN COLUMN ═══════════════════════════ -->
+    <main>
+
+      <!-- EXPERIENCE -->
+      <section>
+        <div class="section-title" data-i18n="sec-exp">Experience</div>
+
+        <!-- Fund Channel -->
+        <div class="exp-card current">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role" data-i18n="fc-role">Tech Lead · Senior Full Stack Developer</div>
+              <div class="exp-company"><img class="exp-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d4477'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-weight='700' font-size='11' fill='white' text-anchor='middle' dominant-baseline='central'%3EFC%3C/text%3E%3C/svg%3E" alt="Fund Channel"><a href="https://www.fund-channel.com/en" target="_blank">Fund Channel</a> — Luxembourg · Finance &amp; Fund Distribution</div>
+            </div>
+            <div class="exp-period" data-i18n="fc-period">Feb 2023 → present<br><span style="font-size:10px; opacity:0.7;">Feb 2022 → Feb 2023 · Core Tech</span></div>
+          </div>
+          <p class="exp-desc" data-i18n="fc-desc">
+            Joined under urgent production responsibility. One year in the transversal Core Tech team (all production
+            projects, TDD, critical financial data), then Tech Lead across five active projects.
+          </p>
+
+          <ul class="exp-bullets">
+            <li data-i18n="fc-b2">Fixed critical production incident blocking contract editing in first month, unblocking 50+ contracts, saved multiple client deadlines</li>
+            <li data-i18n="fc-b4">Bootstrapped REST API (Symfony 6, API Platform, JSON-LD, Docker), delivered 10 days ahead of schedule</li>
+            <li data-i18n="fc-b5">Optimised share characteristics integration script: −50% execution time, DB locks reduced to negligible</li>
+            <li data-i18n="fc-b6">Resolved race conditions, deadlocks, and SMALLINT overflows in financial sync pipelines; built Amundi Partnership ETL pipeline (full DEA ingestion, event-driven datamart sync); hardened invoicing engine</li>
+            <li data-i18n="fc-b8">Architected and led delivery of <a href="https://about.amundi.com/article/fund-channel-launches-diver-new-cutting-edge-platform-fund-distribution" target="_blank"><strong>DIVER</strong></a> (Vite + Nuxt 3 + Symfony 6 BFF), Fund Channel's next-gen distribution platform serving 500+ users, featured in Amundi press release (Feb 2024)</li>
+            <li data-i18n="fc-b9">Designed feature-branch CI/CD pipeline (GitLab CI, multi-env dev/rct/ppr); upgraded Node.js 18→24, PHP BFF to 8.5 / Symfony 7.4; fixed XSS (CWE-79) and privilege escalation (CWE-269)</li>
+          </ul>
+
+
+
+          <div class="tech-tags">
+            <span class="tag vue">Vue 3 / Nuxt 3</span>
+            <span class="tag vue">Vite</span>
+            <span class="tag vue">Vitest</span>
+            <span class="tag php">PHP 8.5</span>
+            <span class="tag php">Symfony 6/7</span>
+            <span class="tag php">API Platform</span>
+            <span class="tag infra">Docker</span>
+            <span class="tag infra">Kubernetes</span>
+            <span class="tag infra">ArgoCD</span>
+            <span class="tag infra">Keycloak / JWT</span>
+            <span class="tag infra">GitLab CI/CD</span>
+            <span class="tag primary">MariaDB</span>
+            <span class="tag primary">SonarQube</span>
+            <span class="tag primary">Splunk</span>
+            <span class="tag primary">Scrum / Jira</span>
+          </div>
+        </div>
+
+        <!-- GP / atgp.net -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role" data-i18n="gp-role">Full Stack Developer</div>
+              <div class="exp-company"><img class="exp-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230891b2'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-weight='700' font-size='11' fill='white' text-anchor='middle' dominant-baseline='central'%3EGP%3C/text%3E%3C/svg%3E" alt="GP"><a href="https://www.atgp.net" target="_blank">GP / atgp.net</a> — Valence, France</div>
+            </div>
+            <div class="exp-period" data-i18n="gp-period">Nov 2018 → Jan 2022</div>
+          </div>
+          <ul class="exp-bullets">
+            <li data-i18n="gp-b1">Delivered certified data pool web service (Symfony 4), central to company's core offering</li>
+            <li data-i18n="gp-b2">Migrated codebase PHP 5.4 → 7.3; hardened SQL queries against injection attacks</li>
+            <li data-i18n="gp-b3">Built <a href="https://www.atgp.net/nos-solutions/signature-electronique-bee-sign/" target="_blank"><em>Beesign</em></a>: end-to-end electronic signature application (Symfony 4 + Docker + Stimulus)</li>
+            <li data-i18n="gp-b4">Took ownership of statistics &amp; logistics platform serving major French retail chains (Carrefour, Leclerc, Intermarché), with ongoing feature development and maintenance</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag php">PHP 7</span>
+            <span class="tag php">Symfony 4</span>
+            <span class="tag primary">MySQL / MariaDB</span>
+            <span class="tag primary">Docker</span>
+            <span class="tag primary">JS / jQuery</span>
+            <span class="tag primary">Git</span>
+          </div>
+        </div>
+
+        <!-- Spartoo -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role" data-i18n="spartoo-role">Study &amp; Development Engineer</div>
+              <div class="exp-company"><img class="exp-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-weight='700' font-size='13' fill='white' text-anchor='middle' dominant-baseline='central'%3ES%3C/text%3E%3C/svg%3E" alt="Spartoo"><a href="https://www.spartoo.com" target="_blank">Spartoo.com</a> — Grenoble, France · E-commerce / Fashion</div>
+            </div>
+            <div class="exp-period" data-i18n="spartoo-period">Feb 2017 → Oct 2018</div>
+          </div>
+          <p class="exp-desc" data-i18n="spartoo-desc">
+            Tooling for Purchase and Store departments: markup calculator, checkout certification, store layout
+            planner, analysis software that dramatically improved retail space planning. Two development teams
+            environment.
+          </p>
+          <div class="tech-tags">
+            <span class="tag php">PHP</span>
+            <span class="tag primary">MySQL / MariaDB</span>
+            <span class="tag primary">JS</span>
+            <span class="tag primary">SVN</span>
+          </div>
+        </div>
+
+        <div class="old-exp-grid">
+
+        <!-- Evioo -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role" data-i18n="evioo-role">Web Developer · IT Manager</div>
+              <div class="exp-company">Evioo.com · Grenoble, France <span data-i18n="evioo-closed" style="color:var(--muted); font-size:11px;">(company closed Jan 2017)</span></div>
+            </div>
+            <div class="exp-period" data-i18n="evioo-period">Sep 2016 → Jan 2017</div>
+          </div>
+          <p class="exp-desc" data-i18n="evioo-desc">
+            First post-grad role: intranet + public website development, new application design, multi-store
+            technical support.
+          </p>
+          <div class="tech-tags">
+            <span class="tag php">Symfony 3</span>
+            <span class="tag primary">jQuery</span>
+            <span class="tag primary">MySQL</span>
+            <span class="tag primary">Solr</span>
+            <span class="tag primary">Jenkins</span>
+          </div>
+        </div>
+
+        <!-- STMicro internship -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role" data-i18n="stmicro-role">Web Developer · Internship</div>
+              <div class="exp-company"><img class="exp-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-weight='700' font-size='11' fill='white' text-anchor='middle' dominant-baseline='central'%3EST%3C/text%3E%3C/svg%3E" alt="STMicro"><a href="https://www.st.com" target="_blank">STMicroelectronics</a> — Grenoble, France</div>
+            </div>
+            <div class="exp-period" data-i18n="stmicro-period">Sep 2015 → Aug 2016</div>
+          </div>
+          <p class="exp-desc" data-i18n="stmicro-desc">
+            Two MVC internal tools for the Project Management Office:
+            <em>ScheduleDB</em> (milestone &amp; progress tracker for all company projects) and
+            <em>ConsoTLS</em> (headcount &amp; hours analytics).
+          </p>
+          <div class="tech-tags">
+            <span class="tag php">PHP / MVC</span>
+            <span class="tag primary">MySQL</span>
+            <span class="tag primary">jQuery / Ajax</span>
+            <span class="tag primary">Bootstrap</span>
+            <span class="tag primary">PHPExcel</span>
+          </div>
+        </div>
+
+        </div>
+
+      </section>
+
+      <!-- PERSONAL PROJECTS -->
+      <section class="section-side-projects">
+        <div class="section-title" data-i18n="sec-projects">Side Projects</div>
+        <div class="side-projects-grid" style="display:grid; grid-template-columns: 1fr; gap: 10px;">
+
+          <div class="exp-card" style="margin-bottom:0">
+            <div class="exp-role" style="font-size:13px">AnkiFFVL</div>
+            <p class="exp-desc" data-i18n="proj-anki-desc" style="font-size:12px; margin-top:4px; margin-bottom:8px">
+              Spaced repetition PWA for 777 FFVL paragliding licence questions: topic/level filters, FFVL scoring. Used by 100+ paragliders across France.
+            </p>
+            <div class="tech-tags"><span class="tag primary">Vanilla JS</span><span class="tag primary">PWA</span><span class="tag primary">Offline</span></div>
+            <a class="proj-link" href="https://reynadan.github.io/ankiffvl/" target="_blank">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              reynadan.github.io/ankiffvl
+            </a>
+          </div>
+
+          <div class="exp-card" style="margin-bottom:0">
+            <div class="exp-role" style="font-size:13px">ffvbtogcal</div>
+            <p class="exp-desc" data-i18n="proj-ffvb-desc" style="font-size:12px; margin-top:4px; margin-bottom:8px">
+              Converts French volleyball federation fixtures to iCal format. Public app on Render.
+            </p>
+            <div class="tech-tags"><span class="tag primary">API scraping</span><span class="tag primary">iCal</span></div>
+            <a class="proj-link" href="https://ffvbtogcal.onrender.com" target="_blank">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              ffvbtogcal.onrender.com
+            </a>
+          </div>
+
+          <div class="exp-card" style="margin-bottom:0">
+            <div class="exp-role" style="font-size:13px">CS2607.fr</div>
+            <p class="exp-desc" data-i18n="proj-cs2607-desc" style="font-size:12px; margin-top:4px; margin-bottom:8px">
+              Author &amp; webmaster of CS2607.fr, non-profit for wild animal welfare.
+            </p>
+            <div class="tech-tags"><span class="tag vue">Vue.js</span><span class="tag primary">Vanilla JS</span></div>
+            <a class="proj-link" href="https://cs2607.fr" target="_blank">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              cs2607.fr
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════════ -->
+    <aside>
+
+      <!-- SKILLS -->
+      <section>
+        <div class="section-title" data-i18n="sec-stack">Stack</div>
+
+        <div class="skill-group">
+          <div class="skill-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="tag vue">Nuxt 3</span>
+            <span class="tag vue">Vue 3</span>
+            <span class="tag vue">Vite</span>
+            <span class="tag primary">TypeScript</span>
+            <span class="tag primary">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Backend</div>
+          <div class="skill-tags">
+            <span class="tag php">PHP 8</span>
+            <span class="tag php">Symfony 6</span>
+            <span class="tag php">API Platform</span>
+            <span class="tag primary">REST / JSON:API</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label" data-i18n="skill-data">Data</div>
+          <div class="skill-tags">
+            <span class="tag primary">MariaDB</span>
+            <span class="tag primary">MySQL</span>
+            <span class="tag primary">Solr</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label">Infra / DevOps</div>
+          <div class="skill-tags">
+            <span class="tag infra">Docker</span>
+            <span class="tag infra">Kubernetes</span>
+            <span class="tag infra">ArgoCD</span>
+            <span class="tag infra">Keycloak</span>
+            <span class="tag infra">Jenkins</span>
+            <span class="tag infra">Samson</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label" data-i18n="skill-obs">Observability</div>
+          <div class="skill-tags">
+            <span class="tag primary">Splunk</span>
+            <span class="tag primary">Grafana</span>
+            <span class="tag primary">SonarQube</span>
+            <span class="tag primary">Coverity</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label" data-i18n="skill-testing">Testing</div>
+          <div class="skill-tags">
+            <span class="tag primary">Vitest</span>
+            <span class="tag primary">Codeception</span>
+            <span class="tag primary">PHPUnit</span>
+            <span class="tag primary">Cypress</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label" data-i18n="skill-tooling">Tooling</div>
+          <div class="skill-tags">
+            <span class="tag primary">GitLab CI</span>
+            <span class="tag primary">PHPStorm</span>
+            <span class="tag primary">Jira / Confluence</span>
+            <span class="tag primary">Scrum</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-label" data-i18n="skill-os">OS</div>
+          <div class="skill-tags">
+            <span class="tag primary">Linux (Debian)</span>
+            <span class="tag primary">Windows</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section>
+        <div class="section-title" data-i18n="sec-edu">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-degree" data-i18n="edu-1-degree">Bachelor, Computer Systems &amp; Software</div>
+          <div class="edu-school" data-i18n="edu-1-school">Speciality: IS &amp; Project Management<br>IUT 2 UPMF, Grenoble</div>
+          <div class="edu-year">2016</div>
+        </div>
+
+      </section>
+
+      <!-- LANGUAGES -->
+      <section>
+        <div class="section-title" data-i18n="sec-lang">Languages</div>
+
+        <div class="lang-item">
+          <span class="lang-name" data-i18n="lang-fr-name">French</span>
+          <span class="lang-level" data-i18n="lang-fr-level">Native</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%; background:var(--accent);"></div></div>
+
+        <div class="lang-item">
+          <span class="lang-name" data-i18n="lang-en-name">English</span>
+          <span class="lang-level">TOEIC 950/990</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:96%; background:var(--accent2);"></div></div>
+      </section>
+
+      <!-- INTERESTS -->
+      <section>
+        <div class="section-title" data-i18n="sec-interests">Interests</div>
+        <div class="interest-list">
+          <div class="interest-item">Volleyball</div>
+          <div class="interest-item" data-i18n="interest-2">Paragliding</div>
+          <div class="interest-item" data-i18n="interest-3">Animal welfare</div>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <footer>
+    <a href="https://reynadan.github.io">reynadan.github.io</a>
+  </footer>
+</div>
+
+<div class="btn-group">
+  <button class="btn-action btn-theme" id="btn-theme" title="Switch to light mode" aria-label="Toggle theme"></button>
+  <button class="btn-action btn-lang" id="btn-lang" title="Switch language" aria-label="Toggle language">FR</button>
+  <button class="btn-action btn-pdf" onclick="window.print()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span data-i18n="btn-pdf">Download PDF</span>
+  </button>
+</div>
+
+<script>
+  /* ── Theme ── */
+  const html = document.documentElement;
+  const btnTheme = document.getElementById('btn-theme');
+  const SUN  = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+  const MOON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+  function applyTheme(light) {
+    html.classList.toggle('light', light);
+    btnTheme.innerHTML = light ? MOON : SUN;
+    btnTheme.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+  }
+  applyTheme(localStorage.getItem('theme') === 'light');
+  btnTheme.addEventListener('click', () => {
+    const isLight = html.classList.contains('light');
+    localStorage.setItem('theme', isLight ? 'dark' : 'light');
+    applyTheme(!isLight);
+  });
+
+  /* ── i18n ── */
+  const T = {
+    en: {
+      headline: 'From fashion to finance: 10+ years building production-grade systems across high-stakes environments. Currently leading architecture and development of next-generation fund distribution platforms at Fund Channel (Luxembourg). Strong focus on quality, observability, and delivering on tight deadlines.',
+      'sec-exp': 'Experience', 'sec-projects': 'Side Projects', 'sec-stack': 'Stack',
+      'sec-edu': 'Education', 'sec-lang': 'Languages', 'sec-interests': 'Interests',
+      'skill-data': 'Data', 'skill-obs': 'Observability', 'skill-testing': 'Testing',
+      'skill-tooling': 'Tooling', 'skill-os': 'OS',
+      'fc-role': 'Tech Lead · Senior Full Stack Developer', 'fc-period': 'Feb 2023 → present<br><span style="font-size:10px;opacity:.7">Feb 2022 → Feb 2023 · Core Tech</span>',
+      'fc-desc': 'Joined under urgent production responsibility. One year in the transversal Core Tech team (all production projects, TDD, critical financial data), then Tech Lead across five active projects.',
+      'fc-b2': 'Fixed critical production incident blocking contract editing in first month, unblocking 50+ contracts, saved multiple client deadlines',
+      'fc-b4': 'Bootstrapped REST API (Symfony 6, API Platform, JSON-LD, Docker), delivered 10 days ahead of schedule',
+      'fc-b5': 'Optimised share characteristics integration script: −50% execution time, DB locks reduced to negligible',
+      'fc-b6': 'Resolved race conditions, deadlocks, and SMALLINT overflows in financial sync pipelines; built Amundi Partnership ETL pipeline (full DEA ingestion, event-driven datamart sync); hardened invoicing engine',
+      'fc-b8': 'Architected and led delivery of <a href="https://about.amundi.com/article/fund-channel-launches-diver-new-cutting-edge-platform-fund-distribution" target="_blank"><strong>DIVER</strong></a> (Vite + Nuxt 3 + Symfony 6 BFF), Fund Channel\'s next-gen distribution platform serving 500+ users, featured in Amundi press release (Feb 2024)',
+      'fc-b9': 'Designed feature-branch CI/CD pipeline (GitLab CI, multi-env dev/rct/ppr); upgraded Node.js 18→24, PHP BFF to 8.5 / Symfony 7.4; fixed XSS (CWE-79) and privilege escalation (CWE-269)',
+      'gp-role': 'Full Stack Developer', 'gp-period': 'Nov 2018 → Jan 2022',
+      'gp-b1': "Delivered certified data pool web service (Symfony 4), central to company's core offering",
+      'gp-b2': 'Migrated codebase PHP 5.4 → 7.3; hardened SQL queries against injection attacks',
+      'gp-b3': 'Built <a href="https://www.atgp.net/nos-solutions/signature-electronique-bee-sign/" target="_blank"><em>Beesign</em></a>: end-to-end electronic signature application (Symfony 4 + Docker + Stimulus)',
+      'gp-b4': 'Took ownership of statistics &amp; logistics platform serving major French retail chains (Carrefour, Leclerc, Intermarché), with ongoing feature development and maintenance',
+      'spartoo-role': 'Study &amp; Development Engineer', 'spartoo-period': 'Feb 2017 → Oct 2018',
+      'spartoo-desc': 'Tooling for Purchase and Store departments: markup calculator, checkout certification, store layout planner, analysis software that improved retail space planning. Two development teams environment.',
+      'evioo-role': 'Web Developer · IT Manager', 'evioo-period': 'Sep 2016 → Jan 2017',
+      'evioo-closed': '(company closed Jan 2017)',
+      'evioo-desc': 'First post-grad role: intranet + public website development, new application design, multi-store technical support.',
+      'stmicro-role': 'Web Developer · Internship', 'stmicro-period': 'Sep 2015 → Aug 2016',
+      'stmicro-desc': 'Two MVC internal tools for the Project Management Office: <em>ScheduleDB</em> (milestone &amp; progress tracker for all company projects) and <em>ConsoTLS</em> (headcount &amp; hours analytics).',
+      'proj-ffvb-desc': 'Converts French volleyball federation fixtures to iCal format. Public app on Render.',
+      'proj-cs2607-desc': 'Author &amp; webmaster of CS2607.fr, non-profit for wild animal welfare.',
+      'proj-casio-desc': 'Multiple published apps for the Casio calculator community (BASIC).',
+      'proj-anki-desc': 'Spaced repetition PWA for 777 FFVL paragliding licence questions: topic/level filters, FFVL scoring. Used by 100+ paragliders across France.',
+      'edu-1-degree': 'Bachelor, Computer Systems &amp; Software',
+      'edu-1-school': 'Speciality: IS &amp; Project Management<br>IUT 2 UPMF, Grenoble',
+      'lang-fr-name': 'French', 'lang-fr-level': 'Native', 'lang-en-name': 'English',
+      'interest-2': 'Paragliding', 'interest-3': 'Animal welfare',
+      'btn-pdf': 'Download PDF'
+    },
+    fr: {
+      headline: 'De la mode jusqu\'à la finance : plus de 10 ans à concevoir des systèmes robustes dans des environnements à forts enjeux. Actuellement Tech Lead sur l\'architecture et le développement de plateformes de distribution de fonds de nouvelle génération chez Fund Channel (Luxembourg). Rigueur, observabilité et respect des délais.',
+      'sec-exp': 'Expérience', 'sec-projects': 'Projets personnels', 'sec-stack': 'Compétences',
+      'sec-edu': 'Formation', 'sec-lang': 'Langues', 'sec-interests': 'Centres d\'intérêt',
+      'skill-data': 'Données', 'skill-obs': 'Observabilité', 'skill-testing': 'Tests',
+      'skill-tooling': 'Outils', 'skill-os': 'Système',
+      'fc-role': 'Tech Lead · Développeur Full Stack Senior', 'fc-period': 'Fév. 2023 → présent<br><span style="font-size:10px;opacity:.7">Fév. 2022 → Fév. 2023 · Core Tech</span>',
+      'fc-desc': 'Arrivé avec une prise en charge urgente de la production. Un an au sein de l\'équipe transversale Core Tech (tous les projets de production, TDD, données financières critiques), puis Tech Lead sur cinq projets actifs.',
+      'fc-b2': 'Résolution d\'un incident critique bloquant l\'édition des contrats dès le premier mois, 50+ contrats débloqués, délais clients respectés',
+      'fc-b4': 'Bootstrapping de l\'API REST (Symfony 6, API Platform, JSON-LD, Docker), livraison 10 jours avant la deadline',
+      'fc-b5': 'Optimisation du script d\'intégration des caractéristiques de parts : −50 % de temps d\'exécution, verrous DB réduits à néant',
+      'fc-b6': 'Résolution de race conditions, deadlocks et overflows SMALLINT dans les pipelines financiers ; pipeline ETL Amundi Partnership (ingestion complète DEA, sync datamart event-driven) ; hardening moteur de facturation',
+      'fc-b8': 'Architecture et pilotage de <a href="https://about.amundi.com/article/fund-channel-launches-diver-new-cutting-edge-platform-fund-distribution" target="_blank"><strong>DIVER</strong></a> (Vite + Nuxt 3 + Symfony 6 BFF), plateforme de distribution next-gen de Fund Channel pour 500+ utilisateurs, cité dans le communiqué de presse Amundi (fév. 2024)',
+      'fc-b9': 'Conception du pipeline CI/CD feature-branch (GitLab CI, multi-env dev/rct/ppr) ; upgrade Node.js 18→24, PHP BFF 8.5 / Symfony 7.4 ; correction XSS (CWE-79) et élévation de privilèges (CWE-269)',
+      'gp-role': 'Développeur Full Stack', 'gp-period': 'Nov. 2018 → Jan. 2022',
+      'gp-b1': 'Développement d\'un service web de pool de données certifié (Symfony 4), pilier de l\'offre commerciale',
+      'gp-b2': 'Migration du code PHP 5.4 → 7.3 ; sécurisation des requêtes SQL contre les injections',
+      'gp-b3': 'Création de <a href="https://www.atgp.net/nos-solutions/signature-electronique-bee-sign/" target="_blank"><em>Beesign</em></a> : application de signature électronique complète (Symfony 4 + Docker + Stimulus)',
+      'gp-b4': 'Prise en charge d\'une plateforme statistiques &amp; logistique pour les grandes enseignes françaises (Carrefour, Leclerc, Intermarché), développement et maintenance',
+      'spartoo-role': 'Ingénieur Études &amp; Développement', 'spartoo-period': 'Fév. 2017 → Oct. 2018',
+      'spartoo-desc': 'Outils pour les départements Achats et Magasins : calculateur de marge, certification des caisses, planification des espaces, logiciel d\'analyse améliorant la planification des surfaces commerciales. Environnement bi-équipes.',
+      'evioo-role': 'Développeur Web · Responsable IT', 'evioo-period': 'Sep. 2016 → Jan. 2017',
+      'evioo-closed': '(société fermée jan. 2017)',
+      'evioo-desc': 'Premier poste post-diplôme : développement intranet + site public, conception de nouvelles applications, support technique multi-magasins.',
+      'stmicro-role': 'Développeur Web · Stage', 'stmicro-period': 'Sep. 2015 → Août 2016',
+      'stmicro-desc': 'Deux outils MVC internes pour le PMO : <em>ScheduleDB</em> (suivi des jalons et de l\'avancement de tous les projets) et <em>ConsoTLS</em> (analytics effectifs &amp; heures).',
+      'proj-ffvb-desc': 'Convertit les calendriers de la fédération française de volleyball au format iCal. Application publique sur Render.',
+      'proj-cs2607-desc': 'Auteur &amp; webmaster de CS2607.fr, association pour la protection des animaux sauvages.',
+      'proj-casio-desc': 'Plusieurs applications publiées pour la communauté de calculatrices Casio (BASIC).',
+      'proj-anki-desc': 'PWA de révision des 777 questions du QCM FFVL (parapente), révision par espacée, filtres par thème et niveau de brevet, score en points FFVL. Utilisé par 100+ parapentistes à travers la France.',
+      'edu-1-degree': 'Licence, Systèmes informatiques &amp; Logiciels',
+      'edu-1-school': 'Spécialité : SI &amp; Gestion de projet<br>IUT 2 UPMF, Grenoble',
+      'lang-fr-name': 'Français', 'lang-fr-level': 'Natif', 'lang-en-name': 'Anglais',
+      'interest-2': 'Parapente', 'interest-3': 'Bien-être animal',
+      'btn-pdf': 'Télécharger PDF'
+    }
+  };
+
+  function applyLang(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (T[lang] && T[lang][key] !== undefined) el.innerHTML = T[lang][key];
+    });
+    document.documentElement.lang = lang;
+    document.getElementById('btn-lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+    localStorage.setItem('lang', lang);
+  }
+
+  applyLang(localStorage.getItem('lang') || 'en');
+  document.getElementById('btn-lang').addEventListener('click', () => {
+    applyLang(document.documentElement.lang === 'fr' ? 'en' : 'fr');
+  });
+</script>
+</body>
+</html>
+
+
+
